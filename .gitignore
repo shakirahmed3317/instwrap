@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-single/
+.netlify/
+.DS_Store
+.env
+.env.*
+*.log
+.vscode/*
+!.vscode/extensions.json
+.github/modernize/
