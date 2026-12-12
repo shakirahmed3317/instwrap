@@ -83,7 +83,7 @@ export function DataSummary({
       </motion.div>
 
       <div className="mt-6">
-        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map(({ id, label, icon: Icon }, i) => {
             const n = countFor(data, id);
             const shown = id === 'connections' && data.connections.hasFollowingFile ? data.connections.following.length : n;
@@ -93,7 +93,7 @@ export function DataSummary({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.05 * i }}
-                className={`flex items-start gap-3.5 rounded-2xl p-4 ${n ? 'glass' : 'bg-white/[0.02]'}`}
+                className={`flex min-w-0 items-start gap-3.5 rounded-2xl p-4 ${n ? 'glass' : 'bg-white/[0.02]'}`}
               >
                 <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${n ? 'bg-gradient-to-br from-pink/30 to-violet/30' : 'bg-white/5'}`}>
                   <Icon size={18} className={n ? 'text-mist' : 'text-haze/40'} />
@@ -104,7 +104,7 @@ export function DataSummary({
                     {n ? <Check size={16} className="text-emerald-300" aria-label="Found" /> : <Minus size={16} className="text-haze/40" aria-label="Not found" />}
                   </p>
                   <p className="numeral mt-1.5 text-[34px]">{n ? fmt(shown) : '—'}</p>
-                  <p className="mt-1 truncate text-[13px] text-haze">{n ? detail(data, id) : 'Not in this export'}</p>
+                  <p className="mt-1 text-[13px] leading-snug text-haze sm:truncate">{n ? detail(data, id) : 'Not in this export'}</p>
                 </div>
               </motion.li>
             );
